@@ -1,0 +1,557 @@
+@import './fonts.css';
+@import 'tailwindcss';
+@import './glass.css';
+
+@theme {
+  --font-sans: 'Onest', 'Segoe UI', Arial, sans-serif;
+  --font-display: 'Geologica', 'Onest', 'Segoe UI', Arial, sans-serif;
+
+  /* Бір ғана жасыл шкала: ақшыл «мята» орнына терең, салмақты реңктер */
+  --color-emerald-50: #f1f6f2;
+  --color-emerald-100: #e1ece5;
+  --color-emerald-200: #c8dbcf;
+  --color-emerald-300: #9fc2ad;
+  --color-emerald-400: #66a387;
+  --color-emerald-500: #2f815f;
+  --color-emerald-600: #1f6b4d;
+  --color-emerald-700: #155842;
+  --color-emerald-800: #0f4735;
+  --color-emerald-900: #0a3829;
+  --color-emerald-950: #06241a;
+
+  /* Қатаңдау бұрыштар және жұқа, табиғи көлеңкелер */
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.875rem;
+  --shadow-sm: 0 1px 2px rgba(10, 40, 28, 0.06);
+  --shadow-md: 0 2px 4px rgba(10, 40, 28, 0.04), 0 10px 28px -10px rgba(10, 56, 41, 0.22);
+  --shadow-lg: 0 2px 4px rgba(10, 40, 28, 0.04), 0 18px 44px -14px rgba(10, 56, 41, 0.3);
+  --shadow-xl: 0 2px 4px rgba(10, 40, 28, 0.04), 0 28px 64px -18px rgba(10, 56, 41, 0.38);
+}
+
+@layer base {
+  * {
+    border-color: #e5e7eb;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    background: #f2f4ef;
+    font-family: 'Onest', 'Segoe UI', Arial, sans-serif;
+    color: #0e1f19;
+    font-feature-settings: 'tnum' 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid rgba(47, 129, 95, 0.4);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Geologica', 'Onest', 'Segoe UI', Arial, sans-serif;
+  }
+
+  .platform-font {
+    font-family: 'Onest', 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+  }
+
+  .primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 6px;
+    background: #155842;
+    padding: 14px 24px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 160ms ease;
+  }
+
+  .primary-button:hover {
+    background: #0f4735;
+  }
+
+  .section-kicker {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: #1f6b4d;
+  }
+
+  .section-heading {
+    margin-top: 12px;
+    font-family: 'Geologica', 'Onest', sans-serif;
+    font-size: clamp(28px, 3.6vw, 40px);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.022em;
+    color: #0a3829;
+  }
+
+  .section-copy {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #3d5348;
+  }
+
+  .feature-card {
+    border: 1px solid rgba(10, 56, 41, 0.14);
+    border-radius: 12px;
+    background: white;
+    padding: 28px;
+  }
+
+  .feature-icon,
+  .platform-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 8px;
+  }
+
+  .feature-icon.green {
+    background: #dcfce7;
+    color: #16a34a;
+  }
+
+  .feature-icon.teal {
+    background: #ccfbf1;
+    color: #0d9488;
+  }
+
+  .feature-icon.lime {
+    background: #ecfccb;
+    color: #65a30d;
+  }
+
+  .auth-label {
+    margin-bottom: 7px;
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2f4a3c;
+  }
+
+  .auth-input {
+    width: 100%;
+    border: 1px solid rgba(10, 56, 41, 0.25);
+    border-radius: 6px;
+    background: #fbfcfa;
+    padding: 12px 14px;
+    font-size: 14px;
+    outline: none;
+    transition: 160ms ease;
+  }
+
+  .auth-input:focus {
+    border-color: #155842;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(47, 129, 95, 0.2);
+  }
+
+  .platform-card {
+    overflow: hidden;
+    border: 1px solid rgba(10, 56, 41, 0.14);
+    border-radius: 12px;
+    background: white;
+    box-shadow: none;
+  }
+
+  .card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(10, 56, 41, 0.1);
+    padding: 20px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: #5f7a6c;
+  }
+
+  .card-title {
+    margin-top: 2px;
+    font-family: 'Geologica', 'Onest', sans-serif;
+    font-size: 19px;
+    font-weight: 650;
+    line-height: 1.3;
+    color: #0a3829;
+  }
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(22, 163, 74, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 163, 74, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+/* streak icon - no animation */
+.flame, .flame-strong, .flame-intense {
+  display: inline-block;
+}
+
+.figma-custom-code-fragment {
+  display: contents;
+}
+
+.figma-bypass-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483647;
+  transform: translateY(-150%);
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  padding: 8px 12px;
+  font:
+    600 14px/1.2 system-ui,
+    sans-serif;
+}
+
+.figma-bypass-link:focus {
+  transform: translateY(0);
+}
+
+/* ==========================================================
+   Dark mode (қайта жазылған)
+   Әдіс: Tailwind түстер палитрасын html.dark ішінде ауыстырамыз,
+   сондықтан барлық bg-/text-/border-/ring- және hover: нұсқалары
+   автоматты түрде дұрыс болады. Тек "толтырылған" түстер (жасыл
+   батырмалар, градиенттер) мен hex түстер қолмен реттелген.
+   ========================================================== */
+html.dark {
+  color-scheme: dark;
+
+  --dk-page: #0e1712;
+  --dk-surface: #16241c;
+  --dk-surface-2: #1c3025;
+  --dk-border: #2b4437;
+  --dk-text: #e6f1ea;
+  --dk-muted: #9db8a9;
+  --dk-fill: #137a58; /* жасыл батырма/панель (ақ мәтінмен) */
+  --dk-fill-hover: #0f6548;
+
+  /* беттер мен жиектер (жарық → қараңғы) */
+  --color-slate-50: #1a2a21;
+  --color-slate-100: #213329;
+  --color-slate-200: #2e443a;
+  --color-emerald-50: #15271e;
+  --color-emerald-100: #1b3328;
+  --color-emerald-200: #2a4a3a;
+  --color-emerald-300: #3f6e55;
+  --color-teal-50: #12262b;
+  --color-teal-100: #123029;
+  --color-orange-50: #2a2414;
+  --color-amber-50: #2a2414;
+  --color-red-50: #2d1517;
+  --color-red-200: #5c2a2e;
+  --color-red-300: #7a3a3f;
+
+  /* мәтін (қою → ашық) */
+  --color-slate-400: #7f9a8b;
+  --color-slate-500: #9db8a9;
+  --color-slate-600: #b8cfc2;
+  --color-slate-700: #cfe3d7;
+  --color-slate-800: #e1efe7;
+  --color-emerald-600: #3ddc97;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-emerald-900: #d1fae5;
+  --color-emerald-950: #ecfdf5;
+  --color-amber-800: #f5d28a;
+  --color-amber-900: #f8e2b0;
+  --color-red-700: #fca5a5;
+  --color-orange-600: #fb923c;
+  --color-blue-600: #7db4ff;
+  --color-indigo-700: #a5b4fc;
+  --color-zinc-600: #b8cfc2;
+  --color-zinc-950: #e6f1ea;
+}
+
+html.dark body {
+  background: var(--dk-page);
+  color: var(--dk-text);
+}
+
+/* --- беттер --- */
+html.dark .bg-white,
+html.dark .platform-card,
+html.dark .feature-card {
+  background-color: var(--dk-surface);
+}
+html.dark [class*='bg-[#f2f4ef]'],
+html.dark [class*='bg-[#f7f6f1]'],
+html.dark [class*='bg-[#F8F6F1]'],
+html.dark [class*='bg-[#f4faf6]'] {
+  background-color: var(--dk-page);
+}
+html.dark [class*='bg-[#f0f7f2]'] {
+  background-color: #12201a;
+}
+html.dark [class*='bg-[#FFF8EB]'] {
+  background-color: #2a2414;
+}
+html.dark [class*='bg-[#EBF7FA]'] {
+  background-color: #12262b;
+}
+html.dark .hover\:bg-white:hover {
+  background-color: var(--dk-surface-2);
+}
+
+/* --- градиенттер (фон) --- */
+html.dark .from-emerald-50 {
+  --tw-gradient-from: #13241b;
+}
+html.dark .to-white,
+html.dark [class*='to-[#f2f4ef]'],
+html.dark [class*='to-[#f4faf6]'] {
+  --tw-gradient-to: var(--dk-page);
+}
+
+/* --- "толтырылған" жасыл түстер: мәтін ақ болып қалады --- */
+html.dark .bg-emerald-700,
+html.dark .bg-emerald-800,
+html.dark .bg-emerald-900,
+html.dark .bg-emerald-950,
+html.dark [class*='bg-[#0B4F3C]'] {
+  background-color: var(--dk-fill);
+}
+html.dark .hover\:bg-emerald-800:hover,
+html.dark .hover\:bg-emerald-900:hover {
+  background-color: var(--dk-fill-hover);
+}
+html.dark .bg-emerald-600 {
+  background-color: #059669;
+}
+html.dark .from-emerald-900 {
+  --tw-gradient-from: #0b4f3c;
+}
+html.dark .to-teal-900 {
+  --tw-gradient-to: #0f4a46;
+}
+html.dark .from-emerald-600 {
+  --tw-gradient-from: #059669;
+}
+html.dark [class*='from-[#0B4F3C]'] {
+  --tw-gradient-from: #137a58;
+}
+
+/* --- мәтін: hex түстер --- */
+html.dark [class*='text-[#10261e]'],
+html.dark [class*='text-[#0a2a1f]'],
+html.dark [class*='text-[#1d3329]'],
+html.dark [class*='text-[#0e1f19]'],
+html.dark [class*='text-[#1a2e22]'] {
+  color: var(--dk-text);
+}
+html.dark [class*='text-[#4A5D54]'],
+html.dark [class*='text-[#3d5348]'],
+html.dark [class*='text-[#5b7266]'],
+html.dark [class*='text-[#6a8075]'] {
+  color: var(--dk-muted);
+}
+html.dark [class*='text-[#0B4F3C]'] {
+  color: #86e0b4;
+}
+/* қараңғы панельдегі ашық мәтіндер өзгермесін */
+html.dark [class*='text-emerald-100'] {
+  color: #d1fae5;
+}
+html.dark [class*='text-emerald-200'] {
+  color: #a7f3d0;
+}
+html.dark [class*='text-emerald-300'] {
+  color: #6ee7b7;
+}
+/* сары карточкадағы мәтін қараңғы фонда оқылсын */
+html.dark .bg-amber-300 [class*='text-amber'] {
+  color: #451a03;
+}
+
+/* --- ортақ компоненттер (styles.css-тегі қолмен жазылған класстар) --- */
+html.dark .section-heading,
+html.dark .card-title {
+  color: #d1fae5;
+}
+html.dark .section-copy {
+  color: var(--dk-muted);
+}
+html.dark .eyebrow {
+  color: #6f9482;
+}
+html.dark .section-kicker {
+  color: #3ddc97;
+}
+html.dark .card-heading {
+  border-bottom-color: var(--dk-border);
+}
+html.dark .platform-card,
+html.dark .feature-card {
+  border-color: var(--dk-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+html.dark .auth-label {
+  color: var(--dk-muted);
+}
+html.dark .auth-input {
+  background: #12201a;
+  border-color: var(--dk-border);
+  color: var(--dk-text);
+}
+html.dark .auth-input:focus {
+  background: #172a21;
+  border-color: #3ddc97;
+  box-shadow: 0 0 0 4px rgba(61, 220, 151, 0.15);
+}
+html.dark .feature-icon.green {
+  background: #153325;
+  color: #4ade80;
+}
+html.dark .feature-icon.teal {
+  background: #123330;
+  color: #2dd4bf;
+}
+html.dark .feature-icon.lime {
+  background: #263312;
+  color: #a3e635;
+}
+html.dark .hero-grid {
+  background-image:
+    linear-gradient(rgba(61, 220, 151, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 220, 151, 0.06) 1px, transparent 1px);
+}
+html.dark .ring-progress {
+  background: conic-gradient(#2ecc8f calc(var(--p, 0) * 1%), #2a4a3a 0);
+}
+html.dark button:focus-visible,
+html.dark a:focus-visible,
+html.dark input:focus-visible,
+html.dark textarea:focus-visible {
+  outline-color: rgba(61, 220, 151, 0.45);
+}
+html.dark ::placeholder {
+  color: #6f8a7b;
+}
+
+/* Font scale */
+html[data-font='sm'] { font-size: 14px; }
+html[data-font='md'] { font-size: 16px; }
+html[data-font='lg'] { font-size: 18px; }
+
+/* BioQuest design system v2 */
+.bioquest-accent-btn {
+  background: linear-gradient(135deg, #f5a623 0%, #e8940f 100%);
+  color: #10261e;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(245, 166, 35, 0.28);
+}
+.bioquest-accent-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+.ring-progress {
+  background: conic-gradient(#2ecc8f calc(var(--p, 0) * 1%), #e5efe9 0);
+  border-radius: 9999px;
+}
+
+/* ───────── Платформа: бір қалыпты дизайн жүйесі ─────────
+   Төмендегі ережелер қабатсыз (unlayered) жазылған, сондықтан Tailwind утилиталарынан күшті. */
+.platform-font,
+.platform-font button,
+.platform-font textarea,
+.platform-font input,
+.platform-font select {
+  font-family: 'Onest', 'Segoe UI', Arial, sans-serif;
+}
+
+.platform-font .font-display,
+.platform-font h1,
+.platform-font h2,
+.platform-font h3 {
+  font-family: 'Geologica', 'Onest', 'Segoe UI', Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Бас әріппен жазылған кішкентай белгілер — қарапайым жазуға */
+.platform-font .uppercase,
+.landing-font .uppercase {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.platform-font .text-\[10px\].uppercase,
+.platform-font .text-\[11px\].uppercase,
+.platform-font .text-xs.uppercase {
+  font-size: 0.8125rem;
+}
+
+.platform-font th {
+  font-weight: 600;
+}
+
+.platform-font ::selection,
+.landing-font ::selection {
+  background: #c8dbcf;
+}
+
+/* Оқу мәтінінің ені: жол ұзындығы 70 таңбадан аспайды */
+.measure {
+  max-width: 68ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.dark [class*='bg-[#fbfcfa]'] {
+  background-color: var(--dk-surface-2);
+}
+html.dark [class*='text-[#8a5a00]'] {
+  color: #f5c160;
+}
+html.dark .landing-font {
+  color: var(--dk-text);
+}
+
+/* Рөл белгілері (Оқушыға / Мұғалімге ...) — бұрынғыдай бас әріппен */
+.platform-font .role-tag,
+.landing-font .role-tag,
+.role-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
