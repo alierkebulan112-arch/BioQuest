@@ -1,7 +1,7 @@
 # BioQuest — кез келген хостингте (Render, Railway, Fly.io, VPS) іске қосуға арналған
 FROM node:22-alpine AS deps
 WORKDIR /app
-COPY package.json ./
+COPY package.json package-lock.json* ./
 RUN npm install --no-audit --no-fund
 
 FROM node:22-alpine AS build

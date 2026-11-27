@@ -5,6 +5,7 @@ services:
     runtime: docker
     plan: starter        # диск (қолданушылар базасы) үшін ақылы жоспар керек
     healthCheckPath: /
+    autoDeploy: true
     envVars:
       - key: SESSION_SECRET
         generateValue: true
@@ -13,6 +14,9 @@ services:
       - key: NEXT_PUBLIC_SITE_URL
         sync: false
       - key: NEXT_PUBLIC_GOOGLE_CLIENT_ID
+        sync: false
+      # ИИ тексеру (тапсырма + бөлім тесттері) үшін ортақ Gemini кілті — Render панелінде қолмен қойыңыз
+      - key: GEMINI_API_KEY
         sync: false
     disk:
       name: bioquest-data
